@@ -11,10 +11,12 @@ public class Game {
 
   Integer numOfRounds = 0;
   Integer roundCounter = 1;
-  String firstLetter = "";
+  String firstWord = "";
+  String secondWord = "";
+  String namePlayer;
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
-    String namePlayer = options[0];
+    namePlayer = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
     numOfRounds = numRounds;
   }
@@ -25,11 +27,17 @@ public class Game {
     MessageCli.ASK_HUMAN_INPUT.printMessage();
     String input = Utils.scanner.nextLine();
     input = input.toUpperCase().trim();
-    firstLetter = input.substring(0, 1);
-    if (firstLetter.contains("RGBY")) {
+    String[] inputs = input.split(" ");
+    firstWord = inputs[0];
+    secondWord = inputs[1];
+    if (firstWord.toUpperCase().contains("R")
+        || firstWord.toUpperCase().contains("G")
+        || firstWord.toUpperCase().contains("B")
+        || firstWord.toUpperCase().contains("Y")) {
+      MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstWord, secondWord);
 
     } else {
-      MessageCli.INVALID_HUMAN_INPUT.printMessage();
+      MessageCli.INVALID_HUMAN_INPUT.printMessage(namePlayer, firstWord, secondWord);
     }
   }
 
