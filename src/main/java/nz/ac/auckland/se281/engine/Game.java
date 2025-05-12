@@ -3,6 +3,7 @@ package nz.ac.auckland.se281.engine;
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
+import nz.ac.auckland.se281.model.Colour;
 
 public class Game {
   public static String AI_NAME = "HAL-9000";
@@ -11,8 +12,8 @@ public class Game {
 
   Integer numOfRounds = 0;
   Integer roundCounter = 1;
-  String firstWord = "";
-  String secondWord = "";
+  Colour firstColour;
+  Colour secondColour;
   String namePlayer;
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
@@ -26,19 +27,27 @@ public class Game {
     roundCounter++;
     MessageCli.ASK_HUMAN_INPUT.printMessage();
     String input = Utils.scanner.nextLine();
-    input = input.toUpperCase().trim();
+    // Colour inputColour = Colour.fromInput(input);
     String[] inputs = input.split(" ");
-    firstWord = inputs[0];
-    secondWord = inputs[1];
-    if (firstWord.toUpperCase().contains("R")
-        || firstWord.toUpperCase().contains("G")
-        || firstWord.toUpperCase().contains("B")
-        || firstWord.toUpperCase().contains("Y")) {
-      MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstWord, secondWord);
+    firstColour = Colour.fromInput(inputs[0]);
+    secondColour = Colour.fromInput(inputs[1]);
 
-    } else {
-      MessageCli.INVALID_HUMAN_INPUT.printMessage(namePlayer, firstWord, secondWord);
-    }
+    // if (!inputColour.equals(null)) {
+    //   MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstWord, secondWord);
+    // } else {
+    //   MessageCli.INVALID_HUMAN_INPUT.printMessage();
+    // }
+    // input = input.toUpperCase().trim();
+    //
+    // if (firstWord.toUpperCase().contains("R")
+    //     || firstWord.toUpperCase().contains("G")
+    //     || firstWord.toUpperCase().contains("B")
+    //     || firstWord.toUpperCase().contains("Y")) {
+    //   MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstWord, secondWord);
+
+    // } else {
+    //   MessageCli.INVALID_HUMAN_INPUT.printMessage(namePlayer, firstWord, secondWord);
+    // }
   }
 
   public void showStats() {}
