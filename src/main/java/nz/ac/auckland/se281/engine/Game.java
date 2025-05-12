@@ -32,6 +32,9 @@ public class Game {
     String input = Utils.scanner.nextLine();
     // Colour inputColour = Colour.fromInput(input);
     String[] inputs = input.split(" ");
+    if (inputs.length > 2) {
+      MessageCli.INVALID_HUMAN_INPUT.printMessage();
+    }
     firstColour = Colour.fromInput(inputs[0]);
     secondColour = Colour.fromInput(inputs[1]);
     if (firstColour != null && secondColour != null) {
