@@ -32,8 +32,10 @@ public class Game {
     String input = Utils.scanner.nextLine();
     // Colour inputColour = Colour.fromInput(input);
     String[] inputs = input.split(" ");
-    if (inputs.length > 2) {
+    while (inputs.length < 2 || inputs.length > 2) {
       MessageCli.INVALID_HUMAN_INPUT.printMessage();
+      input = Utils.scanner.nextLine();
+      inputs = input.split(" ");
     }
     firstColour = Colour.fromInput(inputs[0]);
     secondColour = Colour.fromInput(inputs[1]);
@@ -43,6 +45,19 @@ public class Game {
       MessageCli.INVALID_HUMAN_INPUT.printMessage();
     }
     roundCounter++;
+    // if (inputs.length > 2 || inputs.length < 2) {
+    //   MessageCli.INVALID_HUMAN_INPUT.printMessage();
+    //   input = Utils.scanner.nextLine();
+    // } else {
+    //   firstColour = Colour.fromInput(inputs[0]);
+    //   secondColour = Colour.fromInput(inputs[1]);
+    //   if (firstColour != null && secondColour != null) {
+    //     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstColour, secondColour);
+    //   } else {
+    //     MessageCli.INVALID_HUMAN_INPUT.printMessage();
+    //   }
+    //   roundCounter++;
+    // }
   }
 
   public void showStats() {}
