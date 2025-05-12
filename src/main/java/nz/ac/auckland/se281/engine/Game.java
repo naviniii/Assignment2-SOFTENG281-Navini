@@ -8,12 +8,19 @@ public class Game {
 
   public Game() {}
 
+  Integer numOfRounds = 0;
+  Integer roundCounter = 1;
+
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     String namePlayer = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
+    numOfRounds = numRounds;
   }
 
-  public void play() {}
+  public void play() {
+    MessageCli.START_ROUND.printMessage(roundCounter, numOfRounds);
+    roundCounter++;
+  }
 
   public void showStats() {}
 }
