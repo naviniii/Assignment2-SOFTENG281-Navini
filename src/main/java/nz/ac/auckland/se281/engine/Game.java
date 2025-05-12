@@ -31,6 +31,11 @@ public class Game {
     String[] inputs = input.split(" ");
     firstColour = Colour.fromInput(inputs[0]);
     secondColour = Colour.fromInput(inputs[1]);
+    if (firstColour != null && secondColour != null) {
+      MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstColour, secondColour);
+    } else {
+      MessageCli.INVALID_HUMAN_INPUT.printMessage();
+    }
 
     // if (!inputColour.equals(null)) {
     //   MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstWord, secondWord);
