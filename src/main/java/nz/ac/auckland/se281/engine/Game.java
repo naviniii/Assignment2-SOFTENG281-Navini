@@ -33,20 +33,23 @@ public class Game {
     // Colour inputColour = Colour.fromInput(input);
     String[] inputs = input.split(" ");
 
-    while (inputs.length < 2 || inputs.length > 2 && firstColour == null && secondColour == null) {
+    while (inputs.length < 2
+        || inputs.length > 2
+        || Colour.fromInput(inputs[0]) == null
+        || Colour.fromInput(inputs[1]) == null) {
       MessageCli.INVALID_HUMAN_INPUT.printMessage();
       input = Utils.scanner.nextLine();
       inputs = input.split(" ");
     }
+    // firstColour = Colour.fromInput(inputs[0]);
+    // secondColour = Colour.fromInput(inputs[1]);
+    // while (Colour.fromInput(inputs[0]) == null || Colour.fromInput(inputs[1]) == null) {
+    //   MessageCli.INVALID_HUMAN_INPUT.printMessage();
+    //   input = Utils.scanner.nextLine();
+    //   inputs = input.split(" ");
+    // }
     firstColour = Colour.fromInput(inputs[0]);
     secondColour = Colour.fromInput(inputs[1]);
-    while (firstColour == null || secondColour == null) {
-      MessageCli.INVALID_HUMAN_INPUT.printMessage();
-      input = Utils.scanner.nextLine();
-      inputs = input.split(" ");
-      firstColour = Colour.fromInput(inputs[0]);
-      secondColour = Colour.fromInput(inputs[1]);
-    }
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstColour, secondColour);
 
     // if (firstColour != null && secondColour != null) {
