@@ -24,7 +24,10 @@ public class Game {
 
   public void play() {
     MessageCli.START_ROUND.printMessage(roundCounter, numOfRounds);
-    roundCounter++;
+    // possibly use mod? if i need to find multiples of 3
+    if (roundCounter % 3 == 0) {
+      MessageCli.PRINT_POWER_COLOUR.printMessage(Colour.getRandomColourForPowerColour());
+    }
     MessageCli.ASK_HUMAN_INPUT.printMessage();
     String input = Utils.scanner.nextLine();
     // Colour inputColour = Colour.fromInput(input);
@@ -36,6 +39,7 @@ public class Game {
     } else {
       MessageCli.INVALID_HUMAN_INPUT.printMessage();
     }
+    roundCounter++;
   }
 
   public void showStats() {}
