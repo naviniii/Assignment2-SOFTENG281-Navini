@@ -36,23 +36,6 @@ public class Game {
     } else {
       MessageCli.INVALID_HUMAN_INPUT.printMessage();
     }
-
-    // if (!inputColour.equals(null)) {
-    //   MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstWord, secondWord);
-    // } else {
-    //   MessageCli.INVALID_HUMAN_INPUT.printMessage();
-    // }
-    // input = input.toUpperCase().trim();
-    //
-    // if (firstWord.toUpperCase().contains("R")
-    //     || firstWord.toUpperCase().contains("G")
-    //     || firstWord.toUpperCase().contains("B")
-    //     || firstWord.toUpperCase().contains("Y")) {
-    //   MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstWord, secondWord);
-
-    // } else {
-    //   MessageCli.INVALID_HUMAN_INPUT.printMessage(namePlayer, firstWord, secondWord);
-    // }
   }
 
   public void showStats() {}
