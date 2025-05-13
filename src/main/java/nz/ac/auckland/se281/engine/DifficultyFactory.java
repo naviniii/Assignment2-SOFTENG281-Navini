@@ -1,7 +1,7 @@
 package nz.ac.auckland.se281.engine;
 
 public class DifficultyFactory {
-  public static Difficulty createDifficulty(String difficultyLevel) {
+  public static DifficultyLevels createDifficulty(String difficultyLevel) {
     switch (difficultyLevel) {
       case "E":
         return new EasyDifficulty();
