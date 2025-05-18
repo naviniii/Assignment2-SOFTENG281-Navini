@@ -8,21 +8,21 @@ import nz.ac.auckland.se281.model.Colour;
 public class Game {
   public static String AI_NAME = "HAL-9000";
 
-  public Game() {}
+  private Integer numOfRounds = 0;
+  private Integer roundCounter = 1;
+  private Colour firstColour;
+  private Colour secondColour;
+  private String namePlayer;
+  private Colour powerColour;
+  private Colour aiColourFirst;
+  private Colour aiColourSecond;
+  private DifficultyLevels difficultyLevelStorer;
+  private Difficulty difficultyLevel;
+  private Integer aiPoints = 0;
+  private Integer playerPoints = 0;
+  private boolean powerRound = false;
 
-  Integer numOfRounds = 0;
-  Integer roundCounter = 1;
-  Colour firstColour;
-  Colour secondColour;
-  String namePlayer;
-  Colour powerColour;
-  Colour aiColourFirst;
-  Colour aiColourSecond;
-  DifficultyLevels difficultyLevelStorer;
-  Difficulty difficultyLevel;
-  Integer aiPoints = 0;
-  Integer playerPoints = 0;
-  boolean powerRound = false;
+  public Game() {}
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     // creating a new game
@@ -64,7 +64,6 @@ public class Game {
     if (difficultyLevel == Difficulty.EASY) {
       easyLevel();
     }
-
     roundCounter++;
   }
 
