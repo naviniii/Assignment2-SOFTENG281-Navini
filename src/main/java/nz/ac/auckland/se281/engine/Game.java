@@ -92,7 +92,7 @@ public class Game {
       // }
 
       if (firstColour == aiColourSecond && secondColour == aiColourFirst) {
-        if (powerRound) {
+        if (powerRound && secondColour == powerColour && aiColourSecond == powerColour) {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
           powerRound = false;
@@ -102,7 +102,7 @@ public class Game {
         }
 
       } else if (firstColour == aiColourSecond && secondColour != aiColourFirst) {
-        if (powerRound) {
+        if (powerRound && aiColourSecond == powerColour) {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
           powerRound = false;
@@ -112,7 +112,7 @@ public class Game {
         }
 
       } else if (firstColour != aiColourSecond && secondColour == aiColourFirst) {
-        if (powerRound) {
+        if (powerRound && secondColour == powerColour) {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
           powerRound = false;
