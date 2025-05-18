@@ -65,7 +65,7 @@ public class Game {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
       }
       // if human wins
-      else if (secondColour == aiColourFirst) {
+      if (secondColour == aiColourFirst) {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
       }
