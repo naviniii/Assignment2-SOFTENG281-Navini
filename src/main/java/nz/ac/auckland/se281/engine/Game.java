@@ -92,14 +92,35 @@ public class Game {
       // }
 
       if (firstColour == aiColourSecond && secondColour == aiColourFirst) {
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+        if (powerRound) {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
+          powerRound = false;
+        } else {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+        }
+
       } else if (firstColour == aiColourSecond && secondColour != aiColourFirst) {
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+        if (powerRound) {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+          powerRound = false;
+        } else {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+        }
+
       } else if (firstColour != aiColourSecond && secondColour == aiColourFirst) {
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+        if (powerRound) {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
+          powerRound = false;
+        } else {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+        }
+
       } else {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
