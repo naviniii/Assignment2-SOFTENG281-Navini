@@ -15,12 +15,18 @@ public class Game {
   Colour firstColour;
   Colour secondColour;
   String namePlayer;
+  Colour aiColourFirst;
+  Colour aiColourSecond;
+  DifficultyLevels difficultyLevelStorer;
+  Difficulty difficultyLevel;
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     // creating a new game
     namePlayer = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
     numOfRounds = numRounds;
+    difficultyLevelStorer = DifficultyFactory.createDifficulty(difficulty);
+    difficultyLevel = difficulty;
   }
 
   public void play() {
@@ -46,6 +52,25 @@ public class Game {
     firstColour = Colour.fromInput(inputs[0]);
     secondColour = Colour.fromInput(inputs[1]);
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstColour, secondColour);
+    if (difficultyLevel == Difficulty.EASY) {
+
+      EasyDifficulty easyDifficulty = new EasyDifficulty();
+      aiColourFirst = easyDifficulty.getAiColour();
+      aiColourSecond = easyDifficulty.getAiColour();
+      MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
+
+      // if AI wins
+      if (firstColour == aiColourSecond) {
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+      }
+      // if human wins
+      else if (secondColour == aiColourFirst) {
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+      }
+    }
+
     roundCounter++;
   }
 
