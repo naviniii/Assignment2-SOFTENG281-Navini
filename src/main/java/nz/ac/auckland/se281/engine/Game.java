@@ -55,8 +55,8 @@ public class Game {
     if (difficultyLevel == Difficulty.EASY) {
 
       EasyDifficulty easyDifficulty = new EasyDifficulty();
-      aiColourFirst = easyDifficulty.getAiColour();
-      aiColourSecond = easyDifficulty.getAiColour();
+      aiColourFirst = easyDifficulty.getAi();
+      aiColourSecond = easyDifficulty.getAi();
       MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
 
       // if AI wins
@@ -69,6 +69,7 @@ public class Game {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
       }
+      // else if()
     }
 
     roundCounter++;
