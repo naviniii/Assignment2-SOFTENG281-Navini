@@ -15,10 +15,14 @@ public class Game {
   Colour firstColour;
   Colour secondColour;
   String namePlayer;
+  Colour powerColour;
   Colour aiColourFirst;
   Colour aiColourSecond;
   DifficultyLevels difficultyLevelStorer;
   Difficulty difficultyLevel;
+  Integer aiPoints = 0;
+  Integer playerPoints = 0;
+  boolean powerRound = false;
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     // creating a new game
@@ -27,13 +31,17 @@ public class Game {
     numOfRounds = numRounds;
     difficultyLevelStorer = DifficultyFactory.createDifficulty(difficulty);
     difficultyLevel = difficulty;
+    aiPoints = 0;
+    playerPoints = 0;
   }
 
   public void play() {
     MessageCli.START_ROUND.printMessage(roundCounter, numOfRounds);
     // possibly use mod? if i need to find multiples of 3
     if (roundCounter % 3 == 0) {
-      MessageCli.PRINT_POWER_COLOUR.printMessage(Colour.getRandomColourForPowerColour());
+      powerRound = true;
+      powerColour = Colour.getRandomColourForPowerColour();
+      MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
     }
     MessageCli.ASK_HUMAN_INPUT.printMessage();
     String input = Utils.scanner.nextLine();
@@ -61,15 +69,26 @@ public class Game {
 
       // if AI wins
       if (firstColour == aiColourSecond) {
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+        if (powerRound) {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+          powerRound = false;
+        } else {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+        }
       }
       // if human wins
       if (secondColour == aiColourFirst) {
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+        if (powerRound) {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
+          powerRound = false;
+        } else {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+        }
       }
-      // else if()
     }
 
     roundCounter++;
