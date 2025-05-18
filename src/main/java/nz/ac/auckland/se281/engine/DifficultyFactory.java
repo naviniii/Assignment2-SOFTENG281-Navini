@@ -1,9 +1,11 @@
 package nz.ac.auckland.se281.engine;
 
+import nz.ac.auckland.se281.Main.Difficulty;
+
 public class DifficultyFactory {
-  public static DifficultyLevels createDifficulty(String difficultyLevel) {
+  public static DifficultyLevels createDifficulty(Difficulty difficultyLevel) {
     switch (difficultyLevel) {
-      case "E":
+      case EASY:
         return new EasyDifficulty();
 
       default:
