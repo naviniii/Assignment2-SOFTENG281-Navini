@@ -68,29 +68,6 @@ public class Game {
       aiColourSecond = easyDifficulty.getAi();
       MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
 
-      // // if AI wins
-      // if (firstColour == aiColourSecond) {
-      //   if (powerRound) {
-      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
-      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
-      //     powerRound = false;
-      //   } else {
-      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
-      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
-      //   }
-      // }
-      // // if human wins
-      // if (secondColour == aiColourFirst) {
-      //   if (powerRound) {
-      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
-      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
-      //     powerRound = false;
-      //   } else {
-      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
-      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
-      //   }
-      // }
-
       if (firstColour == aiColourSecond && secondColour == aiColourFirst) {
         if (powerRound && secondColour == powerColour && aiColourSecond == powerColour) {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
