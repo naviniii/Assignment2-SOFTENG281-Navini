@@ -68,11 +68,13 @@ public class Game {
   }
 
   public void easyLevel() {
+
     EasyDifficulty easyDifficulty = new EasyDifficulty();
     aiColourFirst = easyDifficulty.getAi();
     aiColourSecond = easyDifficulty.getAi();
     MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
 
+    // if both the AI and the player guess each other correctly
     if (firstColour == aiColourSecond && secondColour == aiColourFirst) {
       if (powerRound && secondColour == powerColour && aiColourSecond == powerColour) {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
@@ -82,7 +84,7 @@ public class Game {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
       }
-
+      // if the AI guesses correctly
     } else if (firstColour == aiColourSecond && secondColour != aiColourFirst) {
       if (powerRound && aiColourSecond == powerColour) {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
@@ -92,7 +94,7 @@ public class Game {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
       }
-
+      // if the human player guesses correctly
     } else if (firstColour != aiColourSecond && secondColour == aiColourFirst) {
       if (powerRound && secondColour == powerColour) {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
@@ -102,7 +104,7 @@ public class Game {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
       }
-
+      // if neither guess correctly.
     } else {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
