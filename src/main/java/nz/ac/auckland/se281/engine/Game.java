@@ -60,6 +60,7 @@ public class Game {
     firstColour = Colour.fromInput(inputs[0]);
     secondColour = Colour.fromInput(inputs[1]);
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstColour, secondColour);
+
     if (difficultyLevel == Difficulty.EASY) {
 
       EasyDifficulty easyDifficulty = new EasyDifficulty();
@@ -67,27 +68,41 @@ public class Game {
       aiColourSecond = easyDifficulty.getAi();
       MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
 
-      // if AI wins
-      if (firstColour == aiColourSecond) {
-        if (powerRound) {
-          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
-          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
-          powerRound = false;
-        } else {
-          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
-          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
-        }
-      }
-      // if human wins
-      if (secondColour == aiColourFirst) {
-        if (powerRound) {
-          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
-          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
-          powerRound = false;
-        } else {
-          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
-          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
-        }
+      // // if AI wins
+      // if (firstColour == aiColourSecond) {
+      //   if (powerRound) {
+      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
+      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+      //     powerRound = false;
+      //   } else {
+      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+      //   }
+      // }
+      // // if human wins
+      // if (secondColour == aiColourFirst) {
+      //   if (powerRound) {
+      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
+      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
+      //     powerRound = false;
+      //   } else {
+      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
+      //     MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+      //   }
+      // }
+
+      if (firstColour == aiColourSecond && secondColour == aiColourFirst) {
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+      } else if (firstColour == aiColourSecond && secondColour != aiColourFirst) {
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+      } else if (firstColour != aiColourSecond && secondColour == aiColourFirst) {
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+      } else {
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
       }
     }
 
