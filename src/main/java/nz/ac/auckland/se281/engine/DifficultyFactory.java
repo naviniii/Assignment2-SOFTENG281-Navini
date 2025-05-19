@@ -8,6 +8,9 @@ public class DifficultyFactory {
       case EASY:
         return new EasyDifficulty();
 
+      case MEDIUM:
+        return new MediumDifficulty();
+
       default:
         System.err.println("Wrong difficulty type");
         System.exit(0);
