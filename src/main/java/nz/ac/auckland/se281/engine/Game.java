@@ -64,16 +64,12 @@ public class Game {
     if (difficultyLevel == Difficulty.EASY) {
       easyLevel();
     }
-    roundCounter++;
-  }
-
-  public void easyLevel() {
-
-    EasyDifficulty easyDifficulty = new EasyDifficulty();
-    aiColourFirst = easyDifficulty.getAi();
-    aiColourSecond = easyDifficulty.getAi();
-    MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
-
+    if (difficultyLevel == Difficulty.MEDIUM) {
+      if (roundCounter == 1) {
+        easyLevel();
+      }
+      mediumLevel();
+    }
     // if both the AI and the player guess each other correctly
     if (firstColour == aiColourSecond && secondColour == aiColourFirst) {
       if (powerRound && secondColour == powerColour && aiColourSecond == powerColour) {
@@ -109,6 +105,21 @@ public class Game {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
     }
+
+    roundCounter++;
+  }
+
+  public void easyLevel() {
+    EasyDifficulty easyDifficulty = new EasyDifficulty();
+    aiColourFirst = easyDifficulty.getAi();
+    aiColourSecond = easyDifficulty.getAi();
+    MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
+  }
+
+  public void mediumLevel() {
+    MediumDifficulty mediumDifficulty = new MediumDifficulty();
+    aiColourFirst = mediumDifficulty.getAi();
+    aiColourSecond = mediumDifficulty.getColourExclude(firstColour);
   }
 
   public void showStats() {}
