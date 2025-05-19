@@ -15,7 +15,7 @@ public class MediumDifficulty implements DifficultyLevels {
     return strategy.getAiColour();
   }
 
-  public Colour getColourExclude() {
+  public Colour getColourExclude(Colour colour) {
     return avoidLast.getAiColour();
   }
 }
