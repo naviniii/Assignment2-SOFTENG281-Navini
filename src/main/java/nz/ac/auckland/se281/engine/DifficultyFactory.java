@@ -10,6 +10,8 @@ public class DifficultyFactory {
 
       case MEDIUM:
         return new MediumDifficulty();
+      case HARD:
+        return new HardDifficulty();
 
       default:
         System.err.println("Wrong difficulty type");
