@@ -170,6 +170,7 @@ public class Game {
     } else if (isAvoidLast) {
       aiColourSecond = hard.getColourExclude((userColourList.get(userColourList.size() - 1)));
     }
+    MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
   }
 
   public Colour leastUsedColour() {
