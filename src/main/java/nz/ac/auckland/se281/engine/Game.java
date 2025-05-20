@@ -64,7 +64,6 @@ public class Game {
       inputs = input.split(" ");
     }
     firstColour = Colour.fromInput(inputs[0]);
-    userColourList.add(firstColour);
     secondColour = Colour.fromInput(inputs[1]);
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstColour, secondColour);
 
@@ -116,7 +115,7 @@ public class Game {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
     }
-
+    userColourList.add(firstColour);
     roundCounter++;
   }
 
