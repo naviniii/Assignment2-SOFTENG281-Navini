@@ -142,6 +142,7 @@ public class Game {
     } else {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+      aiWin = false;
     }
     userColourList.add(firstColour);
     roundCounter++;
@@ -187,9 +188,9 @@ public class Game {
       }
     }
     Integer[] arrayColourCount = {redCounter, greenCounter, blueCounter, yellowCounter};
-    for (int i = 0; i < arrayColourCount.length - 1; i++) {
+    for (int i = 0; i < arrayColourCount.length; i++) {
 
-      if (arrayColourCount[i] < arrayColourCount[i + 1]) {
+      if (arrayColourCount[i] < arrayColourCount[min]) {
         min = i;
       }
     }
