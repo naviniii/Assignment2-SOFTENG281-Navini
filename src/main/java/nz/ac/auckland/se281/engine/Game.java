@@ -33,6 +33,7 @@ public class Game {
   private Integer greenCounter = 0;
   private Integer blueCounter = 0;
   private Integer yellowCounter = 0;
+  private boolean aiWin = false;
 
   public Game() {}
 
@@ -46,6 +47,8 @@ public class Game {
     aiPoints = 0;
     playerPoints = 0;
     userColourList.clear();
+    isLeastUsed = false;
+    isAvoidLast = false;
   }
 
   public void play() {
@@ -95,6 +98,11 @@ public class Game {
         strategyType.setStrategy(leastUsed);
         isLeastUsed = true;
         hardLevel();
+      } else {
+        if (!aiWin) {
+          switchStrategy();
+        }
+        hardLevel();
       }
     }
     // if both the AI and the player guess each other correctly
@@ -107,6 +115,7 @@ public class Game {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
       }
+      aiWin = true;
       // if the AI guesses correctly
     } else if (firstColour == aiColourSecond && secondColour != aiColourFirst) {
       if (powerRound && aiColourSecond == powerColour) {
@@ -117,6 +126,7 @@ public class Game {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
       }
+      aiWin = true;
       // if the human player guesses correctly
     } else if (firstColour != aiColourSecond && secondColour == aiColourFirst) {
       if (powerRound && secondColour == powerColour) {
@@ -127,6 +137,7 @@ public class Game {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
       }
+      aiWin = false;
       // if neither guess correctly.
     } else {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
@@ -152,7 +163,13 @@ public class Game {
   }
 
   public void hardLevel() {
-    // find the least used colour
+    HardDifficulty hard = new HardDifficulty();
+    aiColourFirst = hard.getAi();
+    if (isLeastUsed) {
+      aiColourSecond = leastUsedColour();
+    } else if (isAvoidLast) {
+      aiColourSecond = hard.getColourExclude((userColourList.get(userColourList.size() - 1)));
+    }
   }
 
   public Colour leastUsedColour() {
@@ -169,7 +186,7 @@ public class Game {
       }
     }
     Integer[] arrayColourCount = {redCounter, greenCounter, blueCounter, yellowCounter};
-    for (int i = 0; i < arrayColourCount.length; i++) {
+    for (int i = 0; i < arrayColourCount.length - 1; i++) {
 
       if (arrayColourCount[i] < arrayColourCount[i + 1]) {
         min = i;
@@ -183,6 +200,18 @@ public class Game {
       return Colour.BLUE;
     } else {
       return Colour.YELLOW;
+    }
+  }
+
+  public void switchStrategy() {
+    if (isLeastUsed) {
+      isAvoidLast = true;
+      isLeastUsed = false;
+      strategyType.setStrategy(avoidLast);
+    } else {
+      isAvoidLast = false;
+      isLeastUsed = true;
+      strategyType.setStrategy(leastUsed);
     }
   }
 
