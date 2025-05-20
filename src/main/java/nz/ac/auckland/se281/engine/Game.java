@@ -176,6 +176,10 @@ public class Game {
 
   public Colour leastUsedColour() {
     int min = 0;
+    redCounter = 0;
+    greenCounter = 0;
+    blueCounter = 0;
+    yellowCounter = 0;
     for (Colour colour : userColourList) {
       if (colour == Colour.RED) {
         redCounter++;
