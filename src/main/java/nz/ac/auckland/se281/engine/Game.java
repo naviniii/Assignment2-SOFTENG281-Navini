@@ -234,6 +234,9 @@ public class Game {
   public void showStats() {
     if (!newGame) {
       MessageCli.GAME_NOT_STARTED.printMessage();
+    } else {
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(namePlayer, playerPoints);
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiPoints);
     }
   }
 }
