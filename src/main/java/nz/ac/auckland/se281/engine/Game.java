@@ -1,5 +1,6 @@
 package nz.ac.auckland.se281.engine;
 
+import java.util.ArrayList;
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
@@ -16,11 +17,15 @@ public class Game {
   private Colour powerColour;
   private Colour aiColourFirst;
   private Colour aiColourSecond;
-  private DifficultyLevels difficultyLevelStorer;
+  // private DifficultyLevels difficultyLevelStorer;
   private Difficulty difficultyLevel;
   private Integer aiPoints = 0;
   private Integer playerPoints = 0;
   private boolean powerRound = false;
+  private ArrayList<Colour> userColourList = new ArrayList<Colour>();
+  private StrategyOrder strategyType = new StrategyOrder();
+  private RandomStrategy randomStrategy = new RandomStrategy();
+  private AvoidLast avoidLast = new AvoidLast();
 
   public Game() {}
 
@@ -29,10 +34,11 @@ public class Game {
     namePlayer = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
     numOfRounds = numRounds;
-    difficultyLevelStorer = DifficultyFactory.createDifficulty(difficulty);
+    DifficultyFactory.createDifficulty(difficulty);
     difficultyLevel = difficulty;
     aiPoints = 0;
     playerPoints = 0;
+    userColourList.clear();
   }
 
   public void play() {
@@ -58,17 +64,22 @@ public class Game {
       inputs = input.split(" ");
     }
     firstColour = Colour.fromInput(inputs[0]);
+    userColourList.add(firstColour);
     secondColour = Colour.fromInput(inputs[1]);
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstColour, secondColour);
 
     if (difficultyLevel == Difficulty.EASY) {
+      strategyType.setStrategy(randomStrategy);
       easyLevel();
     }
     if (difficultyLevel == Difficulty.MEDIUM) {
       if (roundCounter == 1) {
+        strategyType.setStrategy(randomStrategy);
         easyLevel();
+      } else {
+        strategyType.setStrategy(avoidLast);
+        mediumLevel();
       }
-      mediumLevel();
     }
     // if both the AI and the player guess each other correctly
     if (firstColour == aiColourSecond && secondColour == aiColourFirst) {
@@ -119,8 +130,14 @@ public class Game {
   public void mediumLevel() {
     MediumDifficulty mediumDifficulty = new MediumDifficulty();
     aiColourFirst = mediumDifficulty.getAi();
-    aiColourSecond = mediumDifficulty.getColourExclude(firstColour);
+    aiColourSecond =
+        mediumDifficulty.getColourExclude((userColourList.get(userColourList.size() - 1)));
+    MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
   }
 
   public void showStats() {}
 }
+
+// put the easy difficulty stuff into easy difficulty, and get getters for the two colours
+// maybe it will change strategies within the difficulty options,
+// option.currentStrategy.getAi??? maybe ??
