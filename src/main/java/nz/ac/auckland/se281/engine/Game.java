@@ -19,8 +19,8 @@ public class Game {
   private Colour aiColourSecond;
   private DifficultyLevels difficultyLevelStorer;
   private Difficulty difficultyLevel;
-  private Integer aiPoints = 0;
-  private Integer playerPoints = 0;
+  private Integer aiPoints;
+  private Integer playerPoints;
   private boolean powerRound = false;
   private ArrayList<Colour> userColourList = new ArrayList<Colour>();
   private StrategyOrder strategyType = new StrategyOrder();
@@ -34,6 +34,7 @@ public class Game {
   private Integer blueCounter = 0;
   private Integer yellowCounter = 0;
   private boolean aiWin = false;
+  private boolean newGame = false;
 
   public Game() {}
 
@@ -49,103 +50,112 @@ public class Game {
     userColourList.clear();
     isLeastUsed = false;
     isAvoidLast = false;
+    newGame = true;
   }
 
   public void play() {
-    MessageCli.START_ROUND.printMessage(roundCounter, numOfRounds);
-    // possibly use mod? if i need to find multiples of 3
-    if (roundCounter % 3 == 0) {
-      powerRound = true;
-      powerColour = Colour.getRandomColourForPowerColour();
-      MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
-    }
-    MessageCli.ASK_HUMAN_INPUT.printMessage();
-    String input = Utils.scanner.nextLine();
-    String[] inputs = input.split(" ");
-
-    // checking if the input is valid - checking if input is part of the accepted colours and if
-    // they are inputting the correct number of colours.
-    while (inputs.length < 2
-        || inputs.length > 2
-        || Colour.fromInput(inputs[0]) == null
-        || Colour.fromInput(inputs[1]) == null) {
-      MessageCli.INVALID_HUMAN_INPUT.printMessage();
-      input = Utils.scanner.nextLine();
-      inputs = input.split(" ");
-    }
-    firstColour = Colour.fromInput(inputs[0]);
-    secondColour = Colour.fromInput(inputs[1]);
-    MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstColour, secondColour);
-
-    if (difficultyLevel == Difficulty.EASY) {
-      strategyType.setStrategy(randomStrategy);
-      easyLevel();
-    }
-    if (difficultyLevel == Difficulty.MEDIUM) {
-      if (roundCounter == 1) {
-        strategyType.setStrategy(randomStrategy);
-        easyLevel();
-      } else {
-        strategyType.setStrategy(avoidLast);
-        mediumLevel();
-      }
-    }
-    if (difficultyLevel == Difficulty.HARD) {
-      if (roundCounter == 1 || roundCounter == 2) {
-        strategyType.setStrategy(randomStrategy);
-        easyLevel();
-      } else if (roundCounter == 3) {
-        strategyType.setStrategy(leastUsed);
-        isLeastUsed = true;
-        hardLevel();
-      } else {
-        if (!aiWin) {
-          switchStrategy();
-        }
-        hardLevel();
-      }
-    }
-    // if both the AI and the player guess each other correctly
-    if (firstColour == aiColourSecond && secondColour == aiColourFirst) {
-      if (powerRound && secondColour == powerColour && aiColourSecond == powerColour) {
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
-        powerRound = false;
-      } else {
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
-      }
-      aiWin = true;
-      // if the AI guesses correctly
-    } else if (firstColour == aiColourSecond && secondColour != aiColourFirst) {
-      if (powerRound && aiColourSecond == powerColour) {
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
-        powerRound = false;
-      } else {
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
-      }
-      aiWin = true;
-      // if the human player guesses correctly
-    } else if (firstColour != aiColourSecond && secondColour == aiColourFirst) {
-      if (powerRound && secondColour == powerColour) {
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
-        powerRound = false;
-      } else {
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
-        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
-      }
-      aiWin = false;
-      // if neither guess correctly.
+    if (!newGame) {
+      MessageCli.GAME_NOT_STARTED.printMessage();
     } else {
-      MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
-      MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
-      aiWin = false;
+      MessageCli.START_ROUND.printMessage(roundCounter, numOfRounds);
+      // possibly use mod? if i need to find multiples of 3
+      if (roundCounter % 3 == 0) {
+        powerRound = true;
+        powerColour = Colour.getRandomColourForPowerColour();
+        MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
+      }
+      MessageCli.ASK_HUMAN_INPUT.printMessage();
+      String input = Utils.scanner.nextLine();
+      String[] inputs = input.split(" ");
+
+      // checking if the input is valid - checking if input is part of the accepted colours and if
+      // they are inputting the correct number of colours.
+      while (inputs.length < 2
+          || inputs.length > 2
+          || Colour.fromInput(inputs[0]) == null
+          || Colour.fromInput(inputs[1]) == null) {
+        MessageCli.INVALID_HUMAN_INPUT.printMessage();
+        input = Utils.scanner.nextLine();
+        inputs = input.split(" ");
+      }
+      firstColour = Colour.fromInput(inputs[0]);
+      secondColour = Colour.fromInput(inputs[1]);
+      MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, firstColour, secondColour);
+
+      if (difficultyLevel == Difficulty.EASY) {
+        strategyType.setStrategy(randomStrategy);
+        easyLevel();
+      }
+      if (difficultyLevel == Difficulty.MEDIUM) {
+        if (roundCounter == 1) {
+          strategyType.setStrategy(randomStrategy);
+          easyLevel();
+        } else {
+          strategyType.setStrategy(avoidLast);
+          mediumLevel();
+        }
+      }
+      if (difficultyLevel == Difficulty.HARD) {
+        if (roundCounter == 1 || roundCounter == 2) {
+          strategyType.setStrategy(randomStrategy);
+          easyLevel();
+        } else if (roundCounter == 3) {
+          strategyType.setStrategy(leastUsed);
+          isLeastUsed = true;
+          hardLevel();
+        } else {
+          if (!aiWin) {
+            switchStrategy();
+          }
+          hardLevel();
+        }
+      }
+      // if both the AI and the player guess each other correctly
+      if (firstColour == aiColourSecond && secondColour == aiColourFirst) {
+        if (powerRound && secondColour == powerColour && aiColourSecond == powerColour) {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
+          powerRound = false;
+        } else {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+        }
+        aiWin = true;
+        aiPoints++;
+        playerPoints++;
+        // if the AI guesses correctly
+      } else if (firstColour == aiColourSecond && secondColour != aiColourFirst) {
+        if (powerRound && aiColourSecond == powerColour) {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+          powerRound = false;
+        } else {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+        }
+        aiWin = true;
+        aiPoints++;
+        // if the human player guesses correctly
+      } else if (firstColour != aiColourSecond && secondColour == aiColourFirst) {
+        if (powerRound && secondColour == powerColour) {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
+          powerRound = false;
+        } else {
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
+          MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+        }
+        aiWin = false;
+        playerPoints++;
+        // if neither guess correctly.
+      } else {
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+        aiWin = false;
+      }
+      userColourList.add(firstColour);
+      roundCounter++;
     }
-    userColourList.add(firstColour);
-    roundCounter++;
   }
 
   public void easyLevel() {
@@ -221,7 +231,11 @@ public class Game {
     }
   }
 
-  public void showStats() {}
+  public void showStats() {
+    if (!newGame) {
+      MessageCli.GAME_NOT_STARTED.printMessage();
+    }
+  }
 }
 
 // put the easy difficulty stuff into easy difficulty, and get getters for the two colours
