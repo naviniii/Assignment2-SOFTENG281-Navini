@@ -17,7 +17,7 @@ public class Game {
   private Colour powerColour;
   private Colour aiColourFirst;
   private Colour aiColourSecond;
-  // private DifficultyLevels difficultyLevelStorer;
+  private DifficultyLevels difficultyLevelStorer;
   private Difficulty difficultyLevel;
   private Integer aiPoints = 0;
   private Integer playerPoints = 0;
@@ -27,6 +27,12 @@ public class Game {
   private RandomStrategy randomStrategy = new RandomStrategy();
   private AvoidLast avoidLast = new AvoidLast();
   private LeastUsed leastUsed = new LeastUsed();
+  private boolean isLeastUsed = false;
+  private boolean isAvoidLast = false;
+  private Integer redCounter = 0;
+  private Integer greenCounter = 0;
+  private Integer blueCounter = 0;
+  private Integer yellowCounter = 0;
 
   public Game() {}
 
@@ -85,9 +91,10 @@ public class Game {
       if (roundCounter == 1 || roundCounter == 2) {
         strategyType.setStrategy(randomStrategy);
         easyLevel();
-      }
-      if (roundCounter == 3) {
+      } else if (roundCounter == 3) {
         strategyType.setStrategy(leastUsed);
+        isLeastUsed = true;
+        hardLevel();
       }
     }
     // if both the AI and the player guess each other correctly
@@ -142,6 +149,41 @@ public class Game {
     aiColourSecond =
         mediumDifficulty.getColourExclude((userColourList.get(userColourList.size() - 1)));
     MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
+  }
+
+  public void hardLevel() {
+    // find the least used colour
+  }
+
+  public Colour leastUsedColour() {
+    int min = 0;
+    for (Colour colour : userColourList) {
+      if (colour == Colour.RED) {
+        redCounter++;
+      } else if (colour == Colour.GREEN) {
+        greenCounter++;
+      } else if (colour == Colour.BLUE) {
+        blueCounter++;
+      } else if (colour == Colour.YELLOW) {
+        yellowCounter++;
+      }
+    }
+    Integer[] arrayColourCount = {redCounter, greenCounter, blueCounter, yellowCounter};
+    for (int i = 0; i < arrayColourCount.length; i++) {
+
+      if (arrayColourCount[i] < arrayColourCount[i + 1]) {
+        min = i;
+      }
+    }
+    if (min == 0) {
+      return Colour.RED;
+    } else if (min == 1) {
+      return Colour.GREEN;
+    } else if (min == 2) {
+      return Colour.BLUE;
+    } else {
+      return Colour.YELLOW;
+    }
   }
 
   public void showStats() {}
