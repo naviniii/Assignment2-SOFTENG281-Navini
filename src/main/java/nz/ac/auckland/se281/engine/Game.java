@@ -26,6 +26,7 @@ public class Game {
   private StrategyOrder strategyType = new StrategyOrder();
   private RandomStrategy randomStrategy = new RandomStrategy();
   private AvoidLast avoidLast = new AvoidLast();
+  private LeastUsed leastUsed = new LeastUsed();
 
   public Game() {}
 
@@ -78,6 +79,15 @@ public class Game {
       } else {
         strategyType.setStrategy(avoidLast);
         mediumLevel();
+      }
+    }
+    if (difficultyLevel == Difficulty.HARD) {
+      if (roundCounter == 1 || roundCounter == 2) {
+        strategyType.setStrategy(randomStrategy);
+        easyLevel();
+      }
+      if (roundCounter == 3) {
+        strategyType.setStrategy(leastUsed);
       }
     }
     // if both the AI and the player guess each other correctly
