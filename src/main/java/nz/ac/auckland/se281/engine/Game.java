@@ -59,11 +59,7 @@ public class Game {
     } else {
       MessageCli.START_ROUND.printMessage(roundCounter, numOfRounds);
       // possibly use mod? if i need to find multiples of 3
-      if (roundCounter % 3 == 0) {
-        powerRound = true;
-        powerColour = Colour.getRandomColourForPowerColour();
-        MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
-      }
+
       MessageCli.ASK_HUMAN_INPUT.printMessage();
       String input = Utils.scanner.nextLine();
       String[] inputs = input.split(" ");
@@ -109,6 +105,11 @@ public class Game {
           }
           hardLevel();
         }
+      }
+      if (roundCounter % 3 == 0) {
+        powerRound = true;
+        powerColour = Colour.getRandomColourForPowerColour();
+        MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
       }
       // if both the AI and the player guess each other correctly
       if (firstColour == aiColourSecond && secondColour == aiColourFirst) {
