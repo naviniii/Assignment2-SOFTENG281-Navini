@@ -17,7 +17,6 @@ public class Game {
   private Colour powerColour;
   private Colour aiColourFirst;
   private Colour aiColourSecond;
-  private DifficultyLevels difficultyLevelStorer;
   private Difficulty difficultyLevel;
   private Integer aiPoints;
   private Integer playerPoints;
@@ -35,8 +34,6 @@ public class Game {
   private Integer yellowCounter = 0;
   private boolean aiWin = false;
   private boolean newGame = false;
-
-  public Game() {}
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     // creating a new game
@@ -164,6 +161,7 @@ public class Game {
   }
 
   public void easyLevel() {
+    // this will create an easy difficulty level and the AI will pick a colour randomly.
     EasyDifficulty easyDifficulty = new EasyDifficulty();
     aiColourFirst = easyDifficulty.getAi();
     aiColourSecond = easyDifficulty.getAi();
@@ -171,6 +169,7 @@ public class Game {
   }
 
   public void mediumLevel() {
+    // this will pick the difficulty level and the AI will avoid picking the last used colour
     MediumDifficulty mediumDifficulty = new MediumDifficulty();
     aiColourFirst = mediumDifficulty.getAi();
     aiColourSecond =
@@ -179,6 +178,8 @@ public class Game {
   }
 
   public void hardLevel() {
+    // this method picks the hard level and will switch between least used method and avoidLast
+    // method.
     HardDifficulty hard = new HardDifficulty();
     aiColourFirst = hard.getAi();
     if (isLeastUsed) {
@@ -190,6 +191,7 @@ public class Game {
   }
 
   public Colour leastUsedColour() {
+    // finding the least used colour that the player has had.
     int min = 0;
     redCounter = 0;
     greenCounter = 0;
@@ -225,6 +227,7 @@ public class Game {
   }
 
   public void switchStrategy() {
+    // switching between leastUsed and avoidLast
     if (isLeastUsed) {
       isAvoidLast = true;
       isLeastUsed = false;
@@ -237,6 +240,7 @@ public class Game {
   }
 
   public void showStats() {
+    // showing the stats of the game.
     if (!newGame) {
       MessageCli.GAME_NOT_STARTED.printMessage();
     } else {
@@ -256,7 +260,3 @@ public class Game {
     }
   }
 }
-
-// put the easy difficulty stuff into easy difficulty, and get getters for the two colours
-// maybe it will change strategies within the difficulty options,
-// option.currentStrategy.getAi??? maybe ??
