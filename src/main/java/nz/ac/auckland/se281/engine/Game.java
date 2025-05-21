@@ -154,7 +154,11 @@ public class Game {
         aiWin = false;
       }
       userColourList.add(firstColour);
-      roundCounter++;
+      if (roundCounter == numOfRounds) {
+        showStats();
+      } else {
+        roundCounter++;
+      }
     }
   }
 
@@ -235,8 +239,19 @@ public class Game {
     if (!newGame) {
       MessageCli.GAME_NOT_STARTED.printMessage();
     } else {
+      // count points
       MessageCli.PRINT_PLAYER_POINTS.printMessage(namePlayer, playerPoints);
       MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiPoints);
+      if (roundCounter == numOfRounds) {
+        MessageCli.PRINT_END_GAME.printMessage();
+      }
+      if (playerPoints > aiPoints) {
+        MessageCli.PRINT_WINNER_GAME.printMessage(namePlayer);
+      } else if (aiPoints > playerPoints) {
+        MessageCli.PRINT_WINNER_GAME.printMessage(AI_NAME);
+      } else {
+        MessageCli.PRINT_TIE_GAME.printMessage();
+      }
     }
   }
 }
