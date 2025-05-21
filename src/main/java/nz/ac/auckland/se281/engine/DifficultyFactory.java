@@ -3,6 +3,8 @@ package nz.ac.auckland.se281.engine;
 import nz.ac.auckland.se281.Main.Difficulty;
 
 public class DifficultyFactory {
+  // this Factory design pattern will switch the case depending on which level was selected by the
+  // user.
   public static DifficultyLevels createDifficulty(Difficulty difficultyLevel) {
     switch (difficultyLevel) {
       case EASY:
