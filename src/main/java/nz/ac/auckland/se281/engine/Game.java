@@ -114,37 +114,46 @@ public class Game {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
           powerRound = false;
+          aiPoints = aiPoints + 3;
+          playerPoints = playerPoints + 3;
+
         } else {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+          aiPoints++;
+          playerPoints++;
         }
         aiWin = true;
-        aiPoints++;
-        playerPoints++;
+
         // if the AI guesses correctly
       } else if (firstColour == aiColourSecond && secondColour != aiColourFirst) {
         if (powerRound && aiColourSecond == powerColour) {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
           powerRound = false;
+          aiPoints = aiPoints + 3;
         } else {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
+          aiPoints++;
         }
         aiWin = true;
-        aiPoints++;
+
         // if the human player guesses correctly
       } else if (firstColour != aiColourSecond && secondColour == aiColourFirst) {
         if (powerRound && secondColour == powerColour) {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
           powerRound = false;
+          playerPoints = playerPoints + 3;
+
         } else {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 1);
+          playerPoints++;
         }
         aiWin = false;
-        playerPoints++;
+
         // if neither guess correctly.
       } else {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
