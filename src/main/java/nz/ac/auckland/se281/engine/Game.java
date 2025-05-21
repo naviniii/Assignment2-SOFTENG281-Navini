@@ -206,6 +206,8 @@ public class Game {
     greenCounter = 0;
     blueCounter = 0;
     yellowCounter = 0;
+    // resetting all colour counters to 0, to make sure it is counting the right number of colour
+    // values.
     for (Colour colour : userColourList) {
       if (colour == Colour.RED) {
         redCounter++;
@@ -222,8 +224,10 @@ public class Game {
 
       if (arrayColourCount[i] < arrayColourCount[min]) {
         min = i;
+        // finding the least used colour.
       }
     }
+    // returning the least used colour
     if (min == 0) {
       return Colour.RED;
     } else if (min == 1) {
