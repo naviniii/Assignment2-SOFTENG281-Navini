@@ -26,8 +26,6 @@ public class Game {
   private RandomStrategy randomStrategy = new RandomStrategy();
   private AvoidLast avoidLast = new AvoidLast();
   private LeastUsed leastUsed = new LeastUsed();
-  private boolean isLeastUsed = false;
-  private boolean isAvoidLast = false;
   private Integer redCounter = 0;
   private Integer greenCounter = 0;
   private Integer blueCounter = 0;
@@ -45,8 +43,6 @@ public class Game {
     aiPoints = 0;
     playerPoints = 0;
     userColourList.clear();
-    isLeastUsed = false;
-    isAvoidLast = false;
     newGame = true;
   }
 
@@ -94,7 +90,6 @@ public class Game {
           easyLevel();
         } else if (roundCounter == 3) {
           strategyType.setStrategy(leastUsed);
-          isLeastUsed = true;
           hardLevel();
         } else {
           if (!aiWin) {
@@ -191,9 +186,9 @@ public class Game {
     // method.
     HardDifficulty hard = new HardDifficulty();
     aiColourFirst = hard.getAi();
-    if (isLeastUsed) {
+    if (strategyType.getCurrentStrategy() == leastUsed) {
       aiColourSecond = leastUsedColour();
-    } else if (isAvoidLast) {
+    } else if (strategyType.getCurrentStrategy() == avoidLast) {
       aiColourSecond = hard.getColourExclude((userColourList.get(userColourList.size() - 1)));
     }
     MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
@@ -224,10 +219,9 @@ public class Game {
 
       if (arrayColourCount[i] < arrayColourCount[min]) {
         min = i;
-        // finding the least used colour.
+        // finding the least used colour
       }
     }
-    // returning the least used colour
     if (min == 0) {
       return Colour.RED;
     } else if (min == 1) {
@@ -241,13 +235,9 @@ public class Game {
 
   public void switchStrategy() {
     // switching between leastUsed and avoidLast
-    if (isLeastUsed) {
-      isAvoidLast = true;
-      isLeastUsed = false;
+    if (strategyType.getCurrentStrategy() == leastUsed) {
       strategyType.setStrategy(avoidLast);
     } else {
-      isAvoidLast = false;
-      isLeastUsed = true;
       strategyType.setStrategy(leastUsed);
     }
   }
