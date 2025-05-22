@@ -13,7 +13,8 @@ public class HardDifficulty implements DifficultyLevels {
     this.leastUsed = new LeastUsed();
   }
 
-  public Colour getAi() {
+  @Override
+  public Colour getColourForAi() {
     return strategy.getAiColour();
   }
 
