@@ -21,15 +21,15 @@ public class Game {
   private Integer aiPoints;
   private Integer playerPoints;
   private boolean powerRound = false;
-  private ArrayList<Colour> userColourList = new ArrayList<Colour>();
+  public ArrayList<Colour> userColourList = new ArrayList<Colour>();
   private StrategyOrder strategyType = new StrategyOrder();
   private RandomStrategy randomStrategy = new RandomStrategy();
   private AvoidLast avoidLast = new AvoidLast();
-  private LeastUsed leastUsed = new LeastUsed();
   private Integer redCounter = 0;
   private Integer greenCounter = 0;
   private Integer blueCounter = 0;
   private Integer yellowCounter = 0;
+  private LeastUsed leastUsed = new LeastUsed();
   private boolean aiWin = false;
   private boolean newGame = false;
 
@@ -167,15 +167,15 @@ public class Game {
   public void easyLevel() {
     // this will create an easy difficulty level and the AI will pick a colour randomly.
     EasyDifficulty easyDifficulty = new EasyDifficulty();
-    aiColourFirst = easyDifficulty.getAi();
-    aiColourSecond = easyDifficulty.getAi();
+    aiColourFirst = easyDifficulty.getColourForAi();
+    aiColourSecond = easyDifficulty.getColourForAi();
     MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
   }
 
   public void mediumLevel() {
     // this will pick the difficulty level and the AI will avoid picking the last used colour
     MediumDifficulty mediumDifficulty = new MediumDifficulty();
-    aiColourFirst = mediumDifficulty.getAi();
+    aiColourFirst = mediumDifficulty.getColourForAi();
     aiColourSecond =
         mediumDifficulty.getColourExclude((userColourList.get(userColourList.size() - 1)));
     MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
@@ -185,18 +185,17 @@ public class Game {
     // this method picks the hard level and will switch between least used method and avoidLast
     // method.
     HardDifficulty hard = new HardDifficulty();
-    aiColourFirst = hard.getAi();
+    aiColourFirst = hard.getColourForAi();
     if (strategyType.getCurrentStrategy() == leastUsed) {
-      aiColourSecond = leastUsedColour();
+      aiColourSecond = findingLeastUsedColour();
     } else if (strategyType.getCurrentStrategy() == avoidLast) {
       aiColourSecond = hard.getColourExclude((userColourList.get(userColourList.size() - 1)));
     }
     MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColourFirst, aiColourSecond);
   }
 
-  public Colour leastUsedColour() {
+  public Colour findingLeastUsedColour() {
     // finding the least used colour that the player has had.
-    int min = 0;
     redCounter = 0;
     greenCounter = 0;
     blueCounter = 0;
@@ -214,23 +213,8 @@ public class Game {
         yellowCounter++;
       }
     }
-    Integer[] arrayColourCount = {redCounter, greenCounter, blueCounter, yellowCounter};
-    for (int i = 0; i < arrayColourCount.length; i++) {
-
-      if (arrayColourCount[i] < arrayColourCount[min]) {
-        min = i;
-        // finding the least used colour
-      }
-    }
-    if (min == 0) {
-      return Colour.RED;
-    } else if (min == 1) {
-      return Colour.GREEN;
-    } else if (min == 2) {
-      return Colour.BLUE;
-    } else {
-      return Colour.YELLOW;
-    }
+    leastUsed.setCounters(redCounter, greenCounter, blueCounter, yellowCounter);
+    return leastUsed.getAiColour();
   }
 
   public void switchStrategy() {
@@ -247,18 +231,19 @@ public class Game {
     if (!newGame) {
       MessageCli.GAME_NOT_STARTED.printMessage();
     } else {
+
       // count points
       MessageCli.PRINT_PLAYER_POINTS.printMessage(namePlayer, playerPoints);
       MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiPoints);
       if (roundCounter == numOfRounds) {
         MessageCli.PRINT_END_GAME.printMessage();
-      }
-      if (playerPoints > aiPoints) {
-        MessageCli.PRINT_WINNER_GAME.printMessage(namePlayer);
-      } else if (aiPoints > playerPoints) {
-        MessageCli.PRINT_WINNER_GAME.printMessage(AI_NAME);
-      } else {
-        MessageCli.PRINT_TIE_GAME.printMessage();
+        if (playerPoints > aiPoints) {
+          MessageCli.PRINT_WINNER_GAME.printMessage(namePlayer);
+        } else if (aiPoints > playerPoints) {
+          MessageCli.PRINT_WINNER_GAME.printMessage(AI_NAME);
+        } else {
+          MessageCli.PRINT_TIE_GAME.printMessage();
+        }
       }
     }
   }
