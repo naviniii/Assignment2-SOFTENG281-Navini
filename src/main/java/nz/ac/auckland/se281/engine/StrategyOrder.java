@@ -10,6 +10,10 @@ public class StrategyOrder {
     currenStrategy = gameStrategy;
   }
 
+  public GameStrategy getCurrentStrategy() {
+    return currenStrategy;
+  }
+
   public void changeStrategy() {
     gameStrategy.getAiColour();
   }
