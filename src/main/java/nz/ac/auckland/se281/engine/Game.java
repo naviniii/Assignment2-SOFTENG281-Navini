@@ -21,7 +21,7 @@ public class Game {
   private Integer aiPoints;
   private Integer playerPoints;
   private boolean powerRound = false;
-  public ArrayList<Colour> userColourList = new ArrayList<Colour>();
+  private ArrayList<Colour> userColourList = new ArrayList<Colour>();
   private StrategyOrder strategyType = new StrategyOrder();
   private RandomStrategy randomStrategy = new RandomStrategy();
   private AvoidLast avoidLast = new AvoidLast();
