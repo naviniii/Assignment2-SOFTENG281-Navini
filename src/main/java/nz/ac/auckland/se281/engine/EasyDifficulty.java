@@ -9,7 +9,8 @@ public class EasyDifficulty implements DifficultyLevels {
     this.strategy = new RandomStrategy();
   }
 
-  public Colour getAi() {
+  @Override
+  public Colour getColourForAi() {
     return strategy.getAiColour();
   }
 }
