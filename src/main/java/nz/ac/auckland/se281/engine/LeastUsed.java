@@ -8,8 +8,6 @@ public class LeastUsed implements GameStrategy {
   private Integer blueCounter;
   private Integer yellowCounter;
 
-  public LeastUsed() {}
-
   public void setCounters(int red, int green, int blue, int yellow) {
     redCounter = red;
     greenCounter = green;
