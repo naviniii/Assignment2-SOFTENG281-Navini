@@ -11,7 +11,8 @@ public class MediumDifficulty implements DifficultyLevels {
     this.avoidLast = new AvoidLast();
   }
 
-  public Colour getAi() {
+  @Override
+  public Colour getColourForAi() {
     return strategy.getAiColour();
   }
 
