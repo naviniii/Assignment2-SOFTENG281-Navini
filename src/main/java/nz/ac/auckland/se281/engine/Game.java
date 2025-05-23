@@ -9,8 +9,8 @@ import nz.ac.auckland.se281.model.Colour;
 public class Game {
   public static String AI_NAME = "HAL-9000";
 
-  private Integer numOfRounds = 0;
-  private Integer roundCounter = 1;
+  private int numOfRounds = 0;
+  private int roundCounter = 1;
   private Colour firstColour;
   private Colour secondColour;
   private String namePlayer;
@@ -18,17 +18,17 @@ public class Game {
   private Colour aiColourFirst;
   private Colour aiColourSecond;
   private Difficulty difficultyLevel;
-  private Integer aiPoints;
-  private Integer playerPoints;
+  private int aiPoints;
+  private int playerPoints;
   private boolean powerRound = false;
   private ArrayList<Colour> userColourList = new ArrayList<Colour>();
   private StrategyOrder strategyType = new StrategyOrder();
   private RandomStrategy randomStrategy = new RandomStrategy();
   private AvoidLast avoidLast = new AvoidLast();
-  private Integer redCounter = 0;
-  private Integer greenCounter = 0;
-  private Integer blueCounter = 0;
-  private Integer yellowCounter = 0;
+  private int redCounter = 0;
+  private int greenCounter = 0;
+  private int blueCounter = 0;
+  private int yellowCounter = 0;
   private LeastUsed leastUsed = new LeastUsed();
   private boolean aiWin = false;
   private boolean newGame = false;
@@ -44,6 +44,7 @@ public class Game {
     playerPoints = 0;
     userColourList.clear();
     newGame = true;
+    roundCounter = 1;
   }
 
   public void play() {
@@ -55,7 +56,7 @@ public class Game {
 
       MessageCli.ASK_HUMAN_INPUT.printMessage();
       String input = Utils.scanner.nextLine();
-      String[] inputs = input.split(" ");
+      String[] inputs = input.trim().split(" ");
 
       // checking if the input is valid - checking if input is part of the accepted colours and if
       // they are inputting the correct number of colours.
@@ -108,7 +109,6 @@ public class Game {
         if (powerRound && secondColour == powerColour && aiColourSecond == powerColour) {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
-          powerRound = false;
           aiPoints = aiPoints + 3;
           playerPoints = playerPoints + 3;
 
@@ -119,13 +119,13 @@ public class Game {
           playerPoints++;
         }
         aiWin = true;
+        powerRound = false;
 
         // if the AI guesses correctly
       } else if (firstColour == aiColourSecond && secondColour != aiColourFirst) {
         if (powerRound && aiColourSecond == powerColour) {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
-          powerRound = false;
           aiPoints = aiPoints + 3;
         } else {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
@@ -133,13 +133,13 @@ public class Game {
           aiPoints++;
         }
         aiWin = true;
+        powerRound = false;
 
         // if the human player guesses correctly
       } else if (firstColour != aiColourSecond && secondColour == aiColourFirst) {
         if (powerRound && secondColour == powerColour) {
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
           MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 3);
-          powerRound = false;
           playerPoints = playerPoints + 3;
 
         } else {
@@ -148,16 +148,18 @@ public class Game {
           playerPoints++;
         }
         aiWin = false;
-
+        powerRound = false;
         // if neither guess correctly.
       } else {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, 0);
         aiWin = false;
+        powerRound = false;
       }
       userColourList.add(firstColour);
       if (roundCounter == numOfRounds) {
         showStats();
+        newGame = false;
       } else {
         roundCounter++;
       }
